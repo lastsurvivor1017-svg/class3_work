@@ -7,7 +7,9 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-white: #fff;
     --spacing: 0.25rem;
+    --font-weight-bold: 700;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
   }
@@ -161,11 +163,83 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
+  .top-\[30\%\] {
+    top: 30%;
+  }
+  .top-\[40\%\] {
+    top: 40%;
+  }
+  .top-\[50\%\] {
+    top: 50%;
+  }
+  .top-\[59\%\] {
+    top: 59%;
+  }
+  .left-\[3\%\] {
+    left: 3%;
+  }
+  .left-\[6\%\] {
+    left: 6%;
+  }
+  .m-auto {
+    margin: auto;
+  }
+  .mt-10 {
+    margin-top: calc(var(--spacing) * 10);
+  }
+  .mt-17 {
+    margin-top: calc(var(--spacing) * 17);
+  }
   .flex {
     display: flex;
   }
+  .hidden {
+    display: none;
+  }
   .table {
     display: table;
+  }
+  .h-\[80px\] {
+    height: 80px;
+  }
+  .h-\[300px\] {
+    height: 300px;
+  }
+  .h-\[400\[\]\] {
+    height: 400[];
+  }
+  .h-\[400pc\] {
+    height: 400pc;
+  }
+  .h-\[400px\] {
+    height: 400px;
+  }
+  .h-\[1000px\] {
+    height: 1000px;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .w-\[15\%\] {
+    width: 15%;
+  }
+  .w-\[80px\] {
+    width: 80px;
+  }
+  .w-\[85\%\] {
+    width: 85%;
+  }
+  .w-\[95\%\] {
+    width: 95%;
+  }
+  .w-\[100px\] {
+    width: 100px;
   }
   .w-full {
     width: 100%;
@@ -176,20 +250,26 @@
   .resize {
     resize: both;
   }
+  .flex-col {
+    flex-direction: column;
+  }
   .items-center {
     align-items: center;
   }
   .justify-between {
     justify-content: space-between;
   }
-  .gap-3 {
-    gap: calc(var(--spacing) * 3);
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
   }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
-  .rounded-\[16px\] {
-    border-radius: 16px;
+  .rounded-\[10px\] {
+    border-radius: 10px;
+  }
+  .rounded-\[18px\] {
+    border-radius: 18px;
   }
   .rounded-\[36px\] {
     border-radius: 36px;
@@ -198,10 +278,7 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .border-\[2\] {
-    border-style: var(--tw-border-style);
-    border-width: 2;
-  }
+  
   .border-\[2px\] {
     border-style: var(--tw-border-style);
     border-width: 2px;
@@ -213,6 +290,60 @@
   .border-\[\#D4D4D4\] {
     border-color: #D4D4D4;
   }
+  .bg-\[\#80808047\] {
+    background-color: #80808047;
+  }
+  .bg-\[\#EFD372\] {
+    background-color: #EFD372;
+  }
+  .bg-\[\#F9F8F8\] {
+    background-color: #F9F8F8;
+  }
+  .bg-\[url\(\)\] {
+    background-image: url();
+  }
+  .bg-\[url\(\.\/\)\] {
+    background-image: url(./);
+  }
+  .bg-\[url\(\.\/img\)\] {
+    background-image: url(./img);
+  }
+  .bg-\[url\(\.\/img\.\/\)\] {
+    background-image: url(./img./);
+  }
+  .bg-\[url\(\.\/img\.\/image\(\)\)\] {
+    background-image: url(./img./image());
+  }
+  .bg-\[url\(\.\/img\.\/image\(1\)\)\] {
+    background-image: url(./img./image(1));
+  }
+  .bg-\[url\(\.\/img\.\/image\(1\)\.png\)\] {
+    background-image: url(./img./image(1).png);
+  }
+  .bg-\[url\(\.\/img\/image\(1\)\.png\)\] {
+    background-image: url(./img/image(1).png);
+  }
+  .bg-\[url\(\.\/img\/image\.png\)\] {
+    background-image: url(./img/image.png);
+  }
+  .bg-\[url\(\.\/img\/img\.png\)\] {
+    background-image: url(./img/img.png);
+  }
+  .bg-\[url\(\.\/img\/img1\.png\)\] {
+    background-image: url(./img/img1.png);
+  }
+  .bg-\[url\(\.\/s\)\] {
+    background-image: url(./s);
+  }
+  .bg-cover {
+    background-size: cover;
+  }
+  .bg-center {
+    background-position: center;
+  }
+  .bg-no-repeat {
+    background-repeat: no-repeat;
+  }
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
@@ -222,8 +353,63 @@
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
   }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .text-\[4px\] {
+    font-size: 4px;
+  }
+  .text-\[17px\] {
+    font-size: 17px;
+  }
+  .text-\[18px\] {
+    font-size: 18px;
+  }
+  .text-\[20px\] {
+    font-size: 20px;
+  }
+  .text-\[30px\] {
+    font-size: 30px;
+  }
+  .text-\[35px\] {
+    font-size: 35px;
+  }
+  .text-\[36px\] {
+    font-size: 36px;
+  }
+  .text-\[40px\] {
+    font-size: 40px;
+  }
+  .text-\[50px\] {
+    font-size: 50px;
+  }
+  .text-\[4035px\] {
+    font-size: 4035px;
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .text-\[\#7EB69\] {
+    color: #7EB69;
+  }
   .text-\[\#7EB693\] {
     color: #7EB693;
+  }
+  .text-\[\#7EB\] {
+    color: #7EB;
+  }
+  .text-\[\#7\] {
+    color: #7;
+  }
+  .text-\[\#\] {
+    color: #;
+  }
+  .text-white {
+    color: var(--color-white);
   }
   .underline {
     text-decoration-line: underline;
@@ -232,11 +418,60 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
+  .lg\:m-auto {
+    @media (width >= 64rem) {
+      margin: auto;
+    }
+  }
+  .lg\:mt-10 {
+    @media (width >= 64rem) {
+      margin-top: calc(var(--spacing) * 10);
+    }
+  }
+  .lg\:mt-20 {
+    @media (width >= 64rem) {
+      margin-top: calc(var(--spacing) * 20);
+    }
+  }
+  .lg\:flex {
+    @media (width >= 64rem) {
+      display: flex;
+    }
+  }
+  .lg\:max-w-300 {
+    @media (width >= 64rem) {
+      max-width: calc(var(--spacing) * 300);
+    }
+  }
+  .lg\:max-w-350 {
+    @media (width >= 64rem) {
+      max-width: calc(var(--spacing) * 350);
+    }
+  }
+  .lg\:flex-row {
+    @media (width >= 64rem) {
+      flex-direction: row;
+    }
+  }
+  .lg\:gap-10 {
+    @media (width >= 64rem) {
+      gap: calc(var(--spacing) * 10);
+    }
+  }
+}
+.yellowtail-regular {
+  font-family: "Yellowtail", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
 }
 @property --tw-outline-style {
   syntax: "*";
@@ -247,6 +482,7 @@
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
+      --tw-font-weight: initial;
       --tw-outline-style: solid;
     }
   }
